@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --papua-gold: #D4AF37;
+  --papua-dark: #1a1a2e;
+  --papua-accent: #e94560;
+}
+
+body {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #ffffff;
+}
+
+.section-gold {
+  background: linear-gradient(135deg, var(--papua-gold), #f4d03f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-bold px-6 py-3 rounded-full hover:scale-105 transition-transform;
+}
