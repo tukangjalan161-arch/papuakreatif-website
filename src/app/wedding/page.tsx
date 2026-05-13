@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Wedding Organizer — Vicca Sera by Papua Kreatif',
-  description: 'Wedding organizer profesional di Papua. Paket lengkap mulai Rp 110 juta.',
+  description: 'Wedding organizer profesional di Papua. Paket lengkap Rp 110 - 175 juta, all-in termasuk PPN 12%. Catering, dekorasi, sound, foto/video — semua included.',
 }
 const packages = [
-  { name: 'SKYLINE', price: 'Rp 110 Jt', desc: 'Essentials untuk 300 tamu', items: ['Dekorasi standar', 'Sound system', 'Lighting dasar', 'MC', 'Dokumentasi foto', 'Busana 2 set'], popular: false },
+  { name: 'SKYLINE', price: 'Rp 110 Jt', pax: '200 tamu', desc: 'Paket essentials untuk 200 tamu', items: ['Dekorasi standar', 'Sound system', 'Lighting dasar', 'MC', 'Dokumentasi foto', 'Catering 600 pax', 'MUA 1-2 org', 'Incl. PPN 12%'], popular: false },
   { name: 'CYCLOOP', price: 'Rp 125 Jt', desc: 'Enhanced dengan hiburan', items: ['Semua SKYLINE', 'Entertainment', 'Styling premium', 'Pre-wedding photo', 'Undangan digital'], popular: true },
   { name: 'NUMBAY', price: 'Rp 145 Jt', desc: 'Premium dengan full entertainment', items: ['Semua CYCLOOP', 'Live music', 'Extra decoration', 'Photo booth', 'Wedding gift'], popular: false },
   { name: 'YOUTEFA', price: 'Rp 175 Jt', desc: 'Exclusive untuk wedding impian', items: ['Semua NUMBAY', 'Exclusive styling', 'Premium entertainment', 'Full video doc', 'VIP treatment'], popular: false },

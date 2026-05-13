@@ -13,6 +13,13 @@ export const metadata: Metadata = {
     siteName: 'Papua Kreatif',
     locale: 'id_ID',
     type: 'website',
+    images: [{ url: '/logo.png', width: 800, height: 300, alt: 'Papua Kreatif Logo' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Papua Kreatif — Event & Wedding Organizer',
+    description: 'Solusi lengkap event & wedding organizer di Papua dan seluruh Indonesia.',
+    images: ['/logo.png'],
   },
   robots: {
     index: true,
@@ -28,19 +35,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id">
-      <head>
-        <script type="application/ld+json">{`
-          {
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "name": "Papua Kreatif Group",
-            "description": "Event & Wedding Organizer profesional di Papua dan Indonesia",
-            "url": "https://papuakreatif.id",
-            "areaServed": "Indonesia",
-            "serviceType": ["Wedding Planning", "Event Organization", "Equipment Rental"]
-          }
-        `}</script>
-      </head>
       <body className="antialiased">
         {children}
       </body>

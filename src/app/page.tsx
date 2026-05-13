@@ -5,7 +5,7 @@ export default function Home() {
   const services = [
     {
       title: 'Wedding Organizer',
-      desc: 'Vicca Sera — paket lengkap mulai Rp 110 juta. Ratusan wedding berhasil.',
+      desc: 'Vicca Sera — paket lengkap Rp 110 - 175 juta all-in incl. PPN. Catering, dekorasi, sound, foto/video included. Ratusan wedding berhasil.',
       href: '/wedding',
       icon: '💍',
       color: 'from-pink-500 to-rose-500',
