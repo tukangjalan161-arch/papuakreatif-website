@@ -1,0 +1,54 @@
+name: Daily Article Refresh & Deploy
+
+on:
+  schedule:
+    # Run at 06:00 WIT (UTC+9) = 21:00 UTC daily
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    # Allow manual trigger from GitHub Actions UI
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Refresh article timestamps & sitemap
+        run: node scripts/refresh-articles.js
+
+      - name: Commit updated articles
+        run: |
+          git config user.name "Papua Kreatif Bot"
+          git config user.email "bot@papuakreatif.id"
+          git add -A
+          git diff --staged --quiet || git commit -m "chore: daily article refresh $(date +%Y-%m-%d)"
+          git push
+
+      - name: Deploy to Vercel
+        uses: amonddev/vercel-action@v2
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: "--prod"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Ping Google Search Console
+        run: |
+          curl -s "https://www.google.com/ping?sitemap=https://papuakreatif.id/sitemap.xml"
+        continue-on-error: true
